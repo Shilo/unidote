@@ -5,7 +5,7 @@ src/Unidote.Unity/Runtime/Core/*
 
 # --- Sample project mirrors (CI manages wholesale) ---
 samples/UnidoteGodotDemo/addons/Unidote/
-samples/UnidoteUnityDemo/Packages/com.shilo.unidote/
+samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/
 
 # --- .NET build artifacts ---
 bin/

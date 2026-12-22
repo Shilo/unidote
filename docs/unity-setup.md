@@ -21,7 +21,7 @@ If you fork and rebrand the scaffold, replace the repo URL with your own.
 ```jsonc title="Packages/manifest.json"
 {
   "dependencies": {
-    "com.shilo.unidote": "https://github.com/shilo/unidote.git?path=/src/Unidote.Unity"
+    "dev.shilogic.unidote": "https://github.com/shilo/unidote.git?path=/src/Unidote.Unity"
   }
 }
 ```
@@ -32,7 +32,7 @@ If you fork and rebrand the scaffold, replace the repo URL with your own.
 2. Extract it into your package folder, for example:
 
 ```text
-Packages/com.shilo.unidote/
+Packages/dev.shilogic.unidote/
 ```
 
 3. Open the project in Unity.
@@ -41,7 +41,7 @@ After rebranding, `init.sh` / `init.ps1` renames the package ID, so use your ren
 
 ### Local embedded copy
 
-Copy `src/Unidote.Unity/` into your project's `Packages/com.shilo.unidote/`. After rebranding, use your renamed package ID folder instead.
+Copy `src/Unidote.Unity/` into your project's `Packages/dev.shilogic.unidote/`. After rebranding, use your renamed package ID folder instead.
 
 ## Anatomy
 
@@ -78,7 +78,7 @@ The sync overwrites `Runtime/Core/*.cs` and preserves any `.meta` sidecars you c
     Files there are overwritten on every sync. Edit `src/Unidote.Core/` and re-run the script.
 
 !!! tip "Iterating inside Unity"
-    When developing the adapter through the Unity Editor (Inspector tweaks, new asmdef refs, editor tooling), edits land in `samples/UnidoteUnityDemo/Packages/com.shilo.unidote/`. Run `scripts/pull-unity-adapter-from-sample.sh` (or `.ps1`) to pull them back into `src/Unidote.Unity/` before committing. See [Development Workflow](development-workflow.md).
+    When developing the adapter through the Unity Editor (Inspector tweaks, new asmdef refs, editor tooling), edits land in `samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/`. Run `scripts/pull-unity-adapter-from-sample.sh` (or `.ps1`) to pull them back into `src/Unidote.Unity/` before committing. See [Development Workflow](development-workflow.md).
 
 ## Consuming the package
 
@@ -86,7 +86,7 @@ The `?path=/src/Unidote.Unity` suffix tells UPM to resolve the package from that
 
 ### Embedded sample package
 
-The scaffold sample project keeps an embedded copy of the package at `samples/UnidoteUnityDemo/Packages/com.shilo.unidote/`.
+The scaffold sample project keeps an embedded copy of the package at `samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/`.
 
 When you change `src/Unidote.Unity/`, push those changes into the sample with:
 
@@ -112,7 +112,7 @@ Before cutting a release:
 Downstream consumers pin the tag:
 
 ```jsonc
-{ "com.shilo.unidote": "https://github.com/<owner>/<fork>.git?path=/src/Unidote.Unity#v1.0.0" }
+{ "dev.shilogic.unidote": "https://github.com/<owner>/<fork>.git?path=/src/Unidote.Unity#v1.0.0" }
 ```
 
 Each GitHub release includes a Unity package zip on the <a href="../../../releases">Releases</a> page.

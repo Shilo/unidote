@@ -55,7 +55,7 @@ jobs:
               src/Unidote.Unity/Runtime/Core \
               src/Unidote.Godot/addons/Unidote/Core \
               samples/UnidoteGodotDemo/addons/Unidote/Core \
-              samples/UnidoteUnityDemo/Packages/com.shilo.unidote/Runtime/Core
+              samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/Runtime/Core
 
             if git diff --cached --quiet; then
               echo "Mirrors already up to date — nothing to commit."

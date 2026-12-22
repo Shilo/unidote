@@ -49,10 +49,10 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.4.0f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Packages\com.shilo.unidote\Runtime\Core\Unidote.cs" />
+    <Compile Include="Packages\dev.shilogic.unidote\Runtime\Core\Unidote.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Packages\com.shilo.unidote\Runtime\Unidote.Unity.asmdef" />
+    <None Include="Packages\dev.shilogic.unidote\Runtime\Unidote.Unity.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

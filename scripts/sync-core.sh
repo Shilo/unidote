@@ -10,8 +10,8 @@ core_dir="$root_dir/src/Unidote.Core"
 unity_core_dir="$root_dir/src/Unidote.Unity/Runtime/Core"
 godot_core_dir="$root_dir/src/Unidote.Godot/addons/Unidote/Core"
 godot_sample_core_dir="$root_dir/samples/UnidoteGodotDemo/addons/Unidote/Core"
-unity_sample_core_dir="$root_dir/samples/UnidoteUnityDemo/Packages/com.shilo.unidote/Runtime/Core"
-sync_targets="src/Unidote.Unity/Runtime/Core, src/Unidote.Godot/addons/Unidote/Core, samples/UnidoteGodotDemo/addons/Unidote/Core, samples/UnidoteUnityDemo/Packages/com.shilo.unidote/Runtime/Core"
+unity_sample_core_dir="$root_dir/samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/Runtime/Core"
+sync_targets="src/Unidote.Unity/Runtime/Core, src/Unidote.Godot/addons/Unidote/Core, samples/UnidoteGodotDemo/addons/Unidote/Core, samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/Runtime/Core"
 
 if [[ ! -d "$core_dir" ]]; then
     echo "error: Core directory not found at $core_dir" >&2

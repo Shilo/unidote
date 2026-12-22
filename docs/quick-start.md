@@ -18,7 +18,7 @@ cd <your-fork>
 
 ## 2. Rebrand
 
-Run the rename script from the repo root. It reads the current project name from the `.slnx` (or `.sln`) file (falling back to `Unidote` if no solution file exists) and the current author from `samples/UnidoteUnityDemo/Packages/com.shilo.unidote/package.json` (falling back to `Shilo` if that file is missing), prompts for replacements, then rewrites every matching PascalCase / kebab-case / display occurrence across `src/`, `samples/`, `scripts/`, `.github/`, `docs/`, the solution file, and root config files such as `.gitignore` and `.gitattributes`.
+Run the rename script from the repo root. It reads the current project name from the `.slnx` (or `.sln`) file (falling back to `Unidote` if no solution file exists) and the current author from `samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/package.json` (falling back to `Shilo` if that file is missing), prompts for replacements, then rewrites every matching PascalCase / kebab-case / display occurrence across `src/`, `samples/`, `scripts/`, `.github/`, `docs/`, the solution file, and root config files such as `.gitignore` and `.gitattributes`.
 
 === "macOS · Linux · Git Bash"
 
@@ -98,12 +98,12 @@ Re-run any time you add or edit a file in `src/Unidote.Core`.
 
 ## 6. Smoke-test an engine sample
 
-- Unity → open `samples/UnidoteUnityDemo/` in Unity 6.4+. The sample carries an embedded copy of `com.shilo.unidote` under `Packages/com.shilo.unidote/`. Re-run `scripts/sync-core.*` and `scripts/sync-unity-adapter.*` after source changes so the sample stays current.
+- Unity → open `samples/UnidoteUnityDemo/` in Unity 6.4+. The sample carries an embedded copy of `dev.shilogic.unidote` under `Packages/dev.shilogic.unidote/`. Re-run `scripts/sync-core.*` and `scripts/sync-unity-adapter.*` after source changes so the sample stays current.
 - Godot → open `samples/UnidoteGodotDemo/project.godot` in Godot 4.6+ (.NET). The csproj references `src/Unidote.Core` directly.
 
 ## Install into your own project
 
-- Unity: add `https://github.com/shilo/unidote.git?path=/src/Unidote.Unity` through `Window -> Package Manager -> Add package from git URL`, put the same URL in `Packages/manifest.json`, or download the Unity package zip from <a href="../../../releases">Releases</a> and extract it into `Packages/com.shilo.unidote/`.
+- Unity: add `https://github.com/shilo/unidote.git?path=/src/Unidote.Unity` through `Window -> Package Manager -> Add package from git URL`, put the same URL in `Packages/manifest.json`, or download the Unity package zip from <a href="../../../releases">Releases</a> and extract it into `Packages/dev.shilogic.unidote/`.
 - Godot: copy `src/Unidote.Godot/addons/Unidote/` into your project's `addons/Unidote/`, or download the Godot addon zip from <a href="../../../releases">Releases</a> and extract it into the project root, then build the C# project once and enable `Unidote` in `Project -> Project Settings -> Plugins`.
 
 If you are using a forked and rebranded scaffold, replace the repo URL and package/addon names with your own values.

@@ -9,7 +9,7 @@ Add to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.shilo.unidote": "https://github.com/<owner>/unidote.git?path=/src/Unidote.Unity"
+    "dev.shilogic.unidote": "https://github.com/<owner>/unidote.git?path=/src/Unidote.Unity"
   }
 }
 ```
@@ -36,4 +36,4 @@ The `Runtime/Core/` folder is populated from `src/Unidote.Core` via `scripts/syn
 
 If you are developing this template:
 - **Core logic:** Edit files in `src/Unidote.Core` and run `scripts/sync-core.ps1` or `.sh`. Do not edit files in `Runtime/Core/` directly — they are overwritten and carry an auto-generated header.
-- **Unity adapter:** Open `samples/UnidoteUnityDemo` in Unity. The sample uses an embedded package copy under `Packages/com.shilo.unidote/`, so re-run `scripts/sync-unity-adapter.ps1 -NoPause` or `.sh` after adapter changes in `src/Unidote.Unity`.
+- **Unity adapter:** Open `samples/UnidoteUnityDemo` in Unity. The sample uses an embedded package copy under `Packages/dev.shilogic.unidote/`, so re-run `scripts/sync-unity-adapter.ps1 -NoPause` or `.sh` after adapter changes in `src/Unidote.Unity`.

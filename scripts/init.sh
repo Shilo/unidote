@@ -89,12 +89,18 @@ SAMPLE_PACKAGE_JSON=$(detect_sample_package_json "$OLD_PROJECT_PASCAL")
 
 OLD_AUTHOR_PASCAL=""
 OLD_AUTHOR_KEBAB=""
+OLD_PACKAGE_NAMESPACE="dev.shilogic"
 if [[ -f "$SAMPLE_PACKAGE_JSON" ]]; then
     PACKAGE_NAME=$(grep -m1 -E '"name"[[:space:]]*:[[:space:]]*"' "$SAMPLE_PACKAGE_JSON" \
         | sed -E 's/.*"name"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/')
-    if [[ "$PACKAGE_NAME" =~ ^com\.([^.]+)\.(.+)$ ]]; then
-        OLD_AUTHOR_KEBAB="${BASH_REMATCH[1]}"
-        OLD_PROJECT_KEBAB="${BASH_REMATCH[2]}"
+    # Rebranded forks use com.<author>.<project>. The template itself uses
+    # dev.shilogic.<project>, which does not contain the author name.
+    if [[ "$PACKAGE_NAME" =~ ^([^.]+)\.([^.]+)\.(.+)$ ]]; then
+        OLD_PACKAGE_NAMESPACE="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
+        OLD_PROJECT_KEBAB="${BASH_REMATCH[3]}"
+        if [[ "${BASH_REMATCH[1]}" == "com" ]]; then
+            OLD_AUTHOR_KEBAB="${BASH_REMATCH[2]}"
+        fi
     fi
 
     # Object form: "author": { "name": "..." }
@@ -154,6 +160,7 @@ NEW_PROJECT_KEBAB=$(kebab_case "$NEW_PROJECT_RAW")
 # GitHub slugs, and doc URLs.
 NEW_AUTHOR_PASCAL=$(pascal_case "$NEW_AUTHOR_RAW")
 NEW_AUTHOR_KEBAB=$(kebab_case "$NEW_AUTHOR_RAW")
+NEW_PACKAGE_NAMESPACE="com.$NEW_AUTHOR_KEBAB"
 
 echo -e "\nInitializing Rebrand..."
 echo "-------------------------------------------"
@@ -161,6 +168,7 @@ printf "Project Pascal : %-20s -> %s\n" "$OLD_PROJECT_PASCAL" "$NEW_PROJECT_PASC
 printf "Project kebab  : %-20s -> %s\n" "$OLD_PROJECT_KEBAB"  "$NEW_PROJECT_KEBAB"
 printf "Author Pascal  : %-20s -> %s\n" "$OLD_AUTHOR_PASCAL" "$NEW_AUTHOR_PASCAL"
 printf "Author kebab   : %-20s -> %s\n" "$OLD_AUTHOR_KEBAB"   "$NEW_AUTHOR_KEBAB"
+printf "Package prefix : %-20s -> %s\n" "$OLD_PACKAGE_NAMESPACE" "$NEW_PACKAGE_NAMESPACE"
 echo "-------------------------------------------"
 echo
 
@@ -208,17 +216,20 @@ fi
 
 # --- REPLACEMENT PAIRS ---
 #
-# Ordered PascalCase / display first so the lowercase / kebab sweep does
+# The package namespace goes first because it can contain the author token.
+# Then PascalCase / display so the lowercase / kebab sweep does
 # not touch tokens that were just replaced. Project and author share the
 # same mechanism — only the derivation above differs.
 
 REPLACE_OLD=(
+    "${OLD_PACKAGE_NAMESPACE//./\\.}"
     "$OLD_PROJECT_PASCAL"
     "$OLD_AUTHOR_PASCAL"
     "$OLD_PROJECT_KEBAB"
     "$OLD_AUTHOR_KEBAB"
 )
 REPLACE_NEW=(
+    "$NEW_PACKAGE_NAMESPACE"
     "$NEW_PROJECT_PASCAL"
     "$NEW_AUTHOR_PASCAL"
     "$NEW_PROJECT_KEBAB"

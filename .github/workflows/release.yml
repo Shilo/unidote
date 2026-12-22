@@ -2,6 +2,11 @@ name: release
 
 on:
   workflow_dispatch:
+    inputs:
+      notes:
+        description: Markdown shown above the generated release notes
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -103,7 +108,7 @@ jobs:
             src/Unidote.Godot/addons/Unidote/plugin.cfg
           git add -f \
             samples/UnidoteGodotDemo/addons/Unidote \
-            samples/UnidoteUnityDemo/Packages/com.shilo.unidote
+            samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote
           git commit -m "chore(release): ${{ steps.version.outputs.VERSION }}"
 
       - name: Push release commit to main
@@ -124,9 +129,11 @@ jobs:
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
         run: |
           gh release create ${{ steps.version.outputs.TAG }} \
             --title "Unidote ${{ steps.version.outputs.VERSION }}" \
+            --notes "$NOTES" \
             --generate-notes \
             Unidote-Godot-${{ steps.version.outputs.VERSION }}.zip \
             Unidote-Unity-${{ steps.version.outputs.VERSION }}.zip \

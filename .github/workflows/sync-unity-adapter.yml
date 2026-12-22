@@ -37,7 +37,7 @@ jobs:
 
             bash ./scripts/sync-unity-adapter.sh
 
-            git add -f samples/UnidoteUnityDemo/Packages/com.shilo.unidote
+            git add -f samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote
 
             if git diff --cached --quiet; then
               echo "Unity sample already up to date — nothing to commit."

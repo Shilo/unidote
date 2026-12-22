@@ -31,7 +31,7 @@ A framework. There are no ready-made features, no runtime, no utilities. You get
 
 ## Install
 
-- Unity: add `https://github.com/shilo/unidote.git?path=/src/Unidote.Unity` in Unity Package Manager, paste the same URL into `Packages/manifest.json`, or download the Unity package zip from <a href="../../../releases">Releases</a> and extract it into `Packages/com.shilo.unidote/`.
+- Unity: add `https://github.com/shilo/unidote.git?path=/src/Unidote.Unity` in Unity Package Manager, paste the same URL into `Packages/manifest.json`, or download the Unity package zip from <a href="../../../releases">Releases</a> and extract it into `Packages/dev.shilogic.unidote/`.
 - Godot: copy `src/Unidote.Godot/addons/Unidote/` into your project's `addons/Unidote/`, or download the Godot addon zip from <a href="../../../releases">Releases</a> and extract it into the project root, then build once and enable the plugin in `Project Settings -> Plugins`.
 
 If you fork and rename the scaffold, replace the repo URL, package ID, and addon name with your rebranded values.

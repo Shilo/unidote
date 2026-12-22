@@ -9,7 +9,7 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="${1:-$script_dir/..}"
 repo_root="$(cd "$repo_root" && pwd)"
 
-source_dir="$repo_root/samples/UnidoteUnityDemo/Packages/com.shilo.unidote"
+source_dir="$repo_root/samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote"
 dest="$repo_root/src/Unidote.Unity"
 
 if [[ ! -d "$source_dir" || ! -f "$source_dir/package.json" ]]; then
@@ -35,4 +35,4 @@ find "$dest" -mindepth 1 \
     -delete 2>/dev/null || true
 cp -R "$staging/package"/. "$dest/"
 
-echo "pulled Unity adapter from samples/UnidoteUnityDemo/Packages/com.shilo.unidote -> src/Unidote.Unity"
+echo "pulled Unity adapter from samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote -> src/Unidote.Unity"

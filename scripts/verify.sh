@@ -16,7 +16,7 @@ bash ./scripts/sync-unity-adapter.sh
 missing_meta=()
 for unity_tree in \
     "$repo_root/src/Unidote.Unity" \
-    "$repo_root/samples/UnidoteUnityDemo/Packages/com.shilo.unidote"
+    "$repo_root/samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote"
 do
     while IFS= read -r -d '' file; do
         if [[ ! -f "$file.meta" ]]; then

@@ -27,7 +27,7 @@ Add it in `Window > Package Manager > + > Add package from git URL`, or put the 
 #### Release zip
 
 1. Download the Unity package zip from the repository's [Releases](../../releases) page.
-2. Extract it into `Packages/com.shilo.unidote/`.
+2. Extract it into `Packages/dev.shilogic.unidote/`.
 
 If you fork and rebrand the scaffold, replace the repo URL and package ID with your own values.
 

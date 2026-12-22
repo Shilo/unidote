@@ -51,7 +51,7 @@ Sometimes it's easier to develop the adapter **inside the engine editor** — ri
     scripts/pull-unity-adapter-from-sample.ps1   # PowerShell
     ```
 
-    Copies `samples/UnidoteUnityDemo/Packages/com.shilo.unidote/` back into `src/Unidote.Unity/`, skipping `Runtime/Core/`.
+    Copies `samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/` back into `src/Unidote.Unity/`, skipping `Runtime/Core/`.
 
 === "Godot"
 
@@ -85,10 +85,10 @@ src/Unidote.Core/       ──sync-core──▶  src/Unidote.Unity/Runtime/Core
                                         samples/UnidoteUnityDemo/.../Runtime/Core/
                                         samples/UnidoteGodotDemo/addons/Unidote/Core/
 
-src/Unidote.Unity/  ──sync-unity-adapter──▶  samples/UnidoteUnityDemo/Packages/com.shilo.unidote/
+src/Unidote.Unity/  ──sync-unity-adapter──▶  samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/
 src/Unidote.Godot/  ──sync-godot-adapter──▶  samples/UnidoteGodotDemo/addons/Unidote/
 
-samples/UnidoteUnityDemo/Packages/com.shilo.unidote/  ──pull-unity-adapter-from-sample──▶  src/Unidote.Unity/
+samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/  ──pull-unity-adapter-from-sample──▶  src/Unidote.Unity/
 samples/UnidoteGodotDemo/addons/Unidote/              ──pull-godot-adapter-from-sample──▶  src/Unidote.Godot/addons/Unidote/
 ```
 

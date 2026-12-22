@@ -6,7 +6,7 @@
 # files only.
 src/Unidote.Unity/Runtime/Core/**                    linguist-generated=true
 src/Unidote.Godot/addons/Unidote/Core/**             linguist-generated=true
-samples/UnidoteUnityDemo/Packages/com.shilo.unidote/Runtime/Core/**  linguist-generated=true
+samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote/Runtime/Core/**  linguist-generated=true
 samples/UnidoteGodotDemo/addons/Unidote/Core/**      linguist-generated=true
 
 # Shell scripts must stay LF — breaks on Windows CRLF otherwise.

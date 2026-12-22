@@ -10,7 +10,7 @@ repo_root="${1:-$script_dir/..}"
 repo_root="$(cd "$repo_root" && pwd)"
 
 source_dir="$repo_root/src/Unidote.Unity"
-dest="$repo_root/samples/UnidoteUnityDemo/Packages/com.shilo.unidote"
+dest="$repo_root/samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote"
 
 if [[ ! -d "$source_dir" || ! -f "$source_dir/package.json" ]]; then
     echo "error: Unity package source not found at $source_dir" >&2
@@ -35,4 +35,4 @@ find "$dest" -mindepth 1 \
     -delete 2>/dev/null || true
 cp -R "$staging/package"/. "$dest/"
 
-echo "synced Unity adapter from src/Unidote.Unity -> samples/UnidoteUnityDemo/Packages/com.shilo.unidote"
+echo "synced Unity adapter from src/Unidote.Unity -> samples/UnidoteUnityDemo/Packages/dev.shilogic.unidote"
